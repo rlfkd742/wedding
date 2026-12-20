@@ -626,4 +626,245 @@ if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>e
 const rsvp=$('rsvpForm'),countField=$('guestCountField'),status=$('rsvpStatus'),submit=$('rsvpSubmit');function syncAttendance(){countField.hidden=rsvp.elements.attendance.value==='불참'}rsvp.querySelectorAll('input[name="attendance"]').forEach(el=>el.addEventListener('change',syncAttendance));syncAttendance();
 rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValidity())return;if(!RSVP_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')||!RSVP_SCRIPT_URL.endsWith('/exec')){status.textContent='아직 참석 접수 기능이 연결되지 않았습니다. 관리자에게 알려주세요.';return}const attendance=rsvp.elements.attendance.value,params=new URLSearchParams({side:rsvp.elements.side.value,attendance,name:$('guestName').value.trim(),count:attendance==='참석'?$('guestCount').value:'0'});if(!params.get('name')){status.textContent='성함을 입력해 주세요.';return}submit.disabled=true;status.textContent='참석 정보를 전송하고 있습니다...';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:params.toString()});status.textContent='전송 요청이 완료되었습니다. 최종 저장 여부는 담당자에게 확인해 주세요.';rsvp.reset();syncAttendance()}catch(err){status.textContent='전송하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'}finally{submit.disabled=false}});
 })();
-</script></body></html>
+</script>
+<!-- CINEMATIC WEDDING EFFECT START -->
+
+<style>
+/* 영화 오프닝 */
+.hero-top {
+  animation: cinemaText 1.5s .2s both;
+}
+
+.hero-title {
+  animation: cinemaText 2s .6s both;
+}
+
+.hero-frame {
+  animation: cinemaPhoto 2.5s 1s both;
+}
+
+.hero-photo img {
+  animation: cinemaZoom 12s 1s both;
+}
+
+.hero-bottom {
+  animation: cinemaText 1.8s 2s both;
+}
+
+/* 텍스트 등장 */
+@keyframes cinemaText {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 메인 사진 등장 */
+@keyframes cinemaPhoto {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg);
+  }
+}
+
+/* 사진 슬로우 줌 */
+@keyframes cinemaZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* 배경 효과 레이어 */
+#cinemaEffects {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#goldLayer,
+#petalLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 1.8s ease;
+}
+
+/* 샴페인 골드 입자 */
+.cinema-gold {
+  position: absolute;
+  border-radius: 50%;
+  background: #efd3a0;
+  box-shadow: 0 0 7px #e7bd7c;
+  animation: cinemaFloat linear infinite;
+}
+
+@keyframes cinemaFloat {
+  0% {
+    transform: translate(0, 50px);
+    opacity: 0;
+  }
+  25% {
+    opacity: .55;
+  }
+  65% {
+    opacity: .2;
+  }
+  85% {
+    opacity: .5;
+  }
+  100% {
+    transform: translate(35px, -130px);
+    opacity: 0;
+  }
+}
+
+/* 아이보리 꽃잎 */
+.cinema-petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 80% 15% 70% 30%;
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #e6d4bd
+  );
+  box-shadow: 0 0 5px #ffffff30;
+  animation: cinemaFall linear infinite;
+}
+
+@keyframes cinemaFall {
+  0% {
+    transform: translate(0, -30px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .5;
+  }
+  50% {
+    transform: translate(45px, 50vh) rotate(180deg);
+    opacity: .65;
+  }
+  85% {
+    opacity: .4;
+  }
+  100% {
+    transform: translate(-30px, 110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 움직임 최소화 설정 지원 */
+@media (prefers-reduced-motion: reduce) {
+  #cinemaEffects {
+    display: none;
+  }
+
+  .hero-top,
+  .hero-title,
+  .hero-frame,
+  .hero-photo img,
+  .hero-bottom {
+    animation: none !important;
+  }
+}
+</style>
+
+<div id="cinemaEffects" aria-hidden="true">
+  <div id="goldLayer"></div>
+  <div id="petalLayer"></div>
+</div>
+
+<script>
+(function () {
+
+  const gold = document.getElementById('goldLayer');
+  const petals = document.getElementById('petalLayer');
+
+  /* 골드 파티클 생성 */
+  for (let i = 0; i < 32; i++) {
+    const particle = document.createElement('span');
+    const size = 1 + Math.random() * 2.5;
+
+    particle.className = 'cinema-gold';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.animationDuration =
+      (9 + Math.random() * 12) + 's';
+    particle.style.animationDelay =
+      (-Math.random() * 20) + 's';
+
+    gold.appendChild(particle);
+  }
+
+  /* 아이보리 꽃잎 생성 */
+  for (let i = 0; i < 10; i++) {
+    const petal = document.createElement('span');
+    const size = 5 + Math.random() * 7;
+
+    petal.className = 'cinema-petal';
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.width = size + 'px';
+    petal.style.height = size * 1.5 + 'px';
+    petal.style.animationDuration =
+      (14 + Math.random() * 12) + 's';
+    petal.style.animationDelay =
+      (-Math.random() * 25) + 's';
+
+    petals.appendChild(petal);
+  }
+
+  /* 스크롤에 따른 배경 효과 전환 */
+  function updateCinema() {
+    const scrollMax =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const progress =
+      scrollMax > 0 ? window.scrollY / scrollMax : 0;
+
+    const transition = Math.max(
+      0,
+      Math.min(1, (progress - 0.35) / 0.35)
+    );
+
+    gold.style.opacity = 1 - transition;
+    petals.style.opacity = transition;
+  }
+
+  window.addEventListener(
+    'scroll',
+    updateCinema,
+    { passive: true }
+  );
+
+  window.addEventListener('resize', updateCinema);
+
+  updateCinema();
+
+})();
+</script>
+
+<!-- CINEMATIC WEDDING EFFECT END -->
+</body></html>

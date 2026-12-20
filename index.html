@@ -1656,4 +1656,314 @@ body {
 </script>
 
 <!-- WEDDING COUNTDOWN DESIGN END -->
+
+<!-- WEDDING GALLERY BUTTON FIX START -->
+
+<style>
+/* 이전·다음 사진 버튼 */
+.lightbox button.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 300;
+  text-shadow: 0 1px 8px #000;
+  z-index: 102;
+  cursor: pointer;
+}
+
+/* 왼쪽 화살표 */
+.lightbox button.lightbox-nav.prev {
+  left: 4px;
+  right: auto;
+}
+
+/* 오른쪽 화살표 */
+.lightbox button.lightbox-nav.next {
+  right: 4px;
+  left: auto;
+}
+
+/* 닫기 버튼 */
+.lightbox button.lightbox-close {
+  top: max(15px, env(safe-area-inset-top));
+  right: 15px;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-size: 28px;
+  z-index: 103;
+}
+
+/* 사진 좌우 여백 확보 */
+.lightbox img {
+  max-width: calc(100vw - 96px);
+  max-height: 78dvh;
+  object-fit: contain;
+}
+
+/* 하단 사진 번호 */
+.lightbox .lightbox-counter {
+  bottom: max(32px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #fffaf2;
+}
+</style>
+
+<!-- WEDDING GALLERY BUTTON FIX END -->
+
+<!-- WEDDING FULL GALLERY START -->
+
+<style>
+body.full-gallery-open {
+  overflow: hidden;
+}
+
+/* 전체 갤러리 화면 */
+#weddingFullGallery {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: #181716;
+  color: #fffaf2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#weddingFullGallery[hidden] {
+  display: none !important;
+}
+
+.wfg-inner {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 14px 40px;
+}
+
+/* 상단 닫기 버튼 */
+.wfg-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #181716;
+  padding: 14px 0;
+}
+
+.wfg-kicker {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #d4c1a4;
+}
+
+.wfg-close {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #fffaf2;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* 갤러리 제목 */
+.wfg-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  text-align: center;
+  margin: 20px 0 12px;
+}
+
+.wfg-subtitle {
+  font-family: 'MaruBuri', serif;
+  font-size: 13px;
+  text-align: center;
+  color: #d4c1a4;
+  margin-bottom: 30px;
+}
+
+/* 전체 사진 3열 배치 */
+.wfg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.wfg-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: #302b26;
+  cursor: pointer;
+}
+
+.wfg-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wfg-count {
+  text-align: center;
+  color: #d4c1a4;
+  font-size: 11px;
+  letter-spacing: .25em;
+  margin: 30px 0 10px;
+}
+
+/* 확대 화면을 전체 목록보다 위에 표시 */
+#lightbox {
+  z-index: 110 !important;
+}
+</style>
+
+<script>
+(function () {
+  const more = document.getElementById('galleryMore');
+  const lightbox = document.getElementById('lightbox');
+  const preview = document.getElementById('galleryPreview');
+
+  if (!more || !lightbox || !preview) return;
+  if (document.getElementById('weddingFullGallery')) return;
+
+  const panel = document.createElement('div');
+  panel.id = 'weddingFullGallery';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', '전체 웨딩 사진');
+
+  panel.innerHTML = `
+    <div class="wfg-inner">
+      <div class="wfg-header">
+        <span class="wfg-kicker">OUR MOMENTS</span>
+        <button type="button" class="wfg-close"
+          aria-label="전체 갤러리 닫기">×</button>
+      </div>
+
+      <h2 class="wfg-title">The Gallery.</h2>
+      <p class="wfg-subtitle">우리의 소중한 순간들</p>
+
+      <div class="wfg-grid"></div>
+      <p class="wfg-count"></p>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const grid = panel.querySelector('.wfg-grid');
+  const count = panel.querySelector('.wfg-count');
+  const close = panel.querySelector('.wfg-close');
+
+  function closeFullGallery() {
+    panel.hidden = true;
+    document.body.classList.remove('full-gallery-open');
+    more.focus();
+  }
+
+  async function openFullGallery() {
+    grid.replaceChildren();
+    count.textContent = 'LOADING...';
+
+    panel.hidden = false;
+    panel.scrollTop = 0;
+    document.body.classList.add('full-gallery-open');
+    close.focus();
+
+    const photos = await Promise.all(
+      Array.from({ length: 19 }, (_, i) => {
+        return new Promise(resolve => {
+          const src = `photos/photo${i + 1}.jpg`;
+          const img = new Image();
+
+          img.onload = () => resolve(src);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      })
+    );
+
+    if (panel.hidden) return;
+
+    const available = photos.filter(Boolean);
+
+    available.forEach((src, index) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'wfg-item';
+      item.setAttribute('aria-label',
+        `웨딩 사진 ${index + 1} 크게 보기`);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `웨딩 사진 ${index + 1}`;
+      img.loading = 'lazy';
+
+      item.appendChild(img);
+
+      item.addEventListener('click', () => {
+        const first = preview.querySelector('.photo');
+
+        if (!first) return;
+
+        first.click();
+
+        const next = lightbox.querySelector(
+          '.lightbox-nav.next'
+        );
+
+        for (let i = 0; i < index; i++) {
+          if (next) next.click();
+        }
+      });
+
+      grid.appendChild(item);
+    });
+
+    count.textContent = `${available.length} PHOTOS`;
+  }
+
+  more.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openFullGallery();
+  }, true);
+
+  close.addEventListener('click', closeFullGallery);
+
+  document.addEventListener('keydown', function (e) {
+    if (
+      e.key === 'Escape' &&
+      !panel.hidden &&
+      !lightbox.classList.contains('open')
+    ) {
+      closeFullGallery();
+    }
+  }, true);
+
+})();
+</script>
+
+<!-- WEDDING FULL GALLERY END -->
 </body></html>

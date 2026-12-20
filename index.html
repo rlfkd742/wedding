@@ -2008,7 +2008,7 @@ body.full-gallery-open {
 }
 </style>
 
-<audio id="weddingBGM" loop preload="none">
+<audio id="weddingBGM" loop autoplay preload="auto">
   <source src="bgm.mp3" type="audio/mpeg">
 </audio>
 
@@ -2079,4 +2079,44 @@ body.full-gallery-open {
 </script>
 
 <!-- WEDDING BACKGROUND MUSIC END -->
+<!-- WEDDING MUSIC AUTOPLAY START -->
+<script>
+(function () {
+  const music = document.getElementById('weddingBGM');
+  const button = document.getElementById('weddingMusicButton');
+
+  if (!music || !button) return;
+
+  let autoStartPending = true;
+
+  function stopAutoStart() {
+    autoStartPending = false;
+    document.removeEventListener('click', firstTouch, true);
+  }
+
+  function firstTouch(event) {
+    if (button.contains(event.target)) {
+      stopAutoStart();
+      return;
+    }
+
+    if (!autoStartPending) return;
+
+    stopAutoStart();
+
+    if (music.paused) {
+      music.play().catch(() => {});
+    }
+  }
+
+  document.addEventListener('click', firstTouch, true);
+
+  music.addEventListener('play', stopAutoStart);
+  button.addEventListener('click', stopAutoStart);
+
+  music.play().then(stopAutoStart).catch(() => {});
+})();
+</script>
+<!-- WEDDING MUSIC AUTOPLAY END -->
+
 </body></html>

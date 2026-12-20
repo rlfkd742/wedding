@@ -1966,4 +1966,117 @@ body.full-gallery-open {
 </script>
 
 <!-- WEDDING FULL GALLERY END -->
+
+<!-- WEDDING BACKGROUND MUSIC START -->
+
+<style>
+#weddingMusicButton {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, calc((100vw - 500px) / 2 + 18px));
+  z-index: 90;
+
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #b6a082;
+  border-radius: 50%;
+  background: rgba(45, 40, 35, 0.65);
+  color: #f0dfc8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: background .3s, opacity .3s;
+}
+
+#weddingMusicButton svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#weddingMusicButton.playing {
+  background: rgba(128, 103, 73, 0.8);
+}
+</style>
+
+<audio id="weddingBGM" loop preload="none">
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<button type="button"
+        id="weddingMusicButton"
+        aria-label="배경음악 재생"
+        aria-pressed="false">
+</button>
+
+<script>
+(function () {
+  const music = document.getElementById('weddingBGM');
+  const button = document.getElementById('weddingMusicButton');
+
+  if (!music || !button) return;
+
+  const soundOn = `
+    <svg viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="M15 9a4 4 0 0 1 0 6"/>
+      <path d="M18 5a9 9 0 0 1 0 14"/>
+    </svg>
+  `;
+
+  const soundOff = `
+    <svg viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="m16 9 6 6"/>
+      <path d="m22 9-6 6"/>
+    </svg>
+  `;
+
+  music.volume = 0.35;
+
+  function updateMusicButton() {
+    const playing = !music.paused;
+
+    button.innerHTML = playing ? soundOn : soundOff;
+    button.classList.toggle('playing', playing);
+
+    button.setAttribute(
+      'aria-label',
+      playing ? '배경음악 끄기' : '배경음악 재생'
+    );
+
+    button.setAttribute('aria-pressed', String(playing));
+  }
+
+  button.addEventListener('click', async function () {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        console.log('음악을 재생할 수 없습니다.');
+      }
+    } else {
+      music.pause();
+    }
+
+    updateMusicButton();
+  });
+
+  music.addEventListener('play', updateMusicButton);
+  music.addEventListener('pause', updateMusicButton);
+
+  updateMusicButton();
+})();
+</script>
+
+<!-- WEDDING BACKGROUND MUSIC END -->
 </body></html>

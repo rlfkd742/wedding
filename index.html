@@ -867,4 +867,435 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
 </script>
 
 <!-- CINEMATIC WEDDING EFFECT END -->
+
+<!-- WEDDING TYPOGRAPHY START -->
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+
+<style>
+
+/* 한글 명조체 */
+@font-face {
+  font-family: 'MaruBuri';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2102@1.0/MaruBuri-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 전체 기본 서체 */
+body {
+  font-family: 'DM Sans', 'Pretendard',
+    'Apple SD Gothic Neo', sans-serif;
+}
+
+/* 영문 기본 제목 */
+.serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+}
+
+/* 첫 화면 Our Wedding */
+.hero-title {
+  font-family: 'Allura', cursive;
+  font-size: clamp(72px, 19vw, 108px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #fffaf2;
+  margin-bottom: -28px;
+  animation: none !important;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Our - 아이보리 화이트 */
+.hero-title .wedding-our {
+  display: inline-block;
+  color: #fffaf2;
+  font-family: 'Allura', cursive;
+  white-space: nowrap;
+  animation: weddingWriting
+    1.4s 0.3s both ease-in-out;
+}
+
+/* Wedding - 샴페인 골드 */
+.hero-title em {
+  display: inline-block;
+  font-family: 'Allura', cursive;
+  font-style: normal;
+  font-weight: 400;
+  color: #d4c1a4;
+  white-space: nowrap;
+  animation: weddingWriting
+    2s 1.6s both ease-in-out;
+}
+
+/* 손글씨가 써지는 듯한 효과 */
+@keyframes weddingWriting {
+  from {
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+/* 메인 사진 등장 */
+.hero-frame {
+  animation: cinemaPhoto 2s 2.5s both;
+}
+
+/* 신랑 신부 이름 및 날짜 등장 */
+.hero-bottom {
+  animation: cinemaText 1.6s 3.2s both;
+}
+
+/* 신랑 신부 이름 */
+.hero-names {
+  font-family: 'MaruBuri', serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+/* 첫 화면 날짜 */
+.hero-date {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* Together, always. */
+.intro h2 {
+  font-family: 'Cormorant Garamond',
+    Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(46px, 12vw, 62px);
+  line-height: 1.05;
+}
+
+/* 한글 초대 인사말 */
+.intro p {
+  font-family: 'MaruBuri', serif;
+  font-size: 16px;
+  line-height: 2.3;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+/* With love, we invite you. */
+.intro .quote {
+  font-family: 'Allura', cursive;
+  font-size: clamp(29px, 8vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: #f0dfc8;
+}
+
+/* 결혼식 날짜 안내 */
+.date-detail {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.calendar {
+  font-size: 14px;
+}
+
+.calendar .weekday {
+  font-size: 11px;
+}
+
+.countdown {
+  font-size: 13px;
+}
+
+/* 갤러리 안내 */
+.gallery-note {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+}
+
+.gallery-more {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+/* 예식장 이름 */
+.venue-name {
+  font-family: 'MaruBuri', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+/* 예식장 세부 정보 */
+.venue-hall {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.venue-address {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* 지도 버튼 */
+.btn {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+/* 한글 섹션 제목 */
+.rsvp-section h2,
+.account-section h2 {
+  font-family: 'MaruBuri', serif;
+  font-size: clamp(27px, 7.5vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.5;
+}
+
+/* 참석 여부 안내 */
+.rsvp-description {
+  font-family: 'MaruBuri', serif;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* 참석 여부 입력 양식 */
+.form-label,
+.choice-row span,
+.form-submit {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+.form-input {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+}
+
+.form-status,
+.form-note {
+  font-size: 13px;
+}
+
+/* 마음 전하기 */
+.account-section .reveal > p {
+  font-family: 'MaruBuri', serif;
+  font-size: 14px !important;
+  line-height: 2;
+}
+
+.account-tab {
+  font-size: 15px;
+}
+
+.account-head {
+  font-size: 16px;
+}
+
+.account-item strong {
+  font-size: 15px;
+}
+
+.account-item small {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.account-item button {
+  font-size: 12px;
+}
+
+/* 마지막 Thank you. */
+.closing h2 {
+  font-family: 'Allura', cursive;
+  font-size: clamp(65px, 17vw, 85px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #806749;
+  line-height: 1.2;
+}
+
+/* 마지막 감사 인사 */
+.closing p {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+/* 모바일 화면 최적화 */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 72px;
+  }
+
+  .intro p {
+    font-size: 15px;
+  }
+
+  .account-item small {
+    font-size: 13px;
+  }
+}
+
+/* 움직임 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .wedding-our,
+  .hero-title em,
+  .hero-frame,
+  .hero-bottom {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
+
+</style>
+
+<script>
+(function () {
+
+  const title = document.querySelector('.hero-title');
+
+  if (title && !title.querySelector('.wedding-our')) {
+
+    Array.from(title.childNodes).forEach(function(node) {
+
+      if (
+        node.nodeType === 3 &&
+        node.textContent.trim() === 'Our'
+      ) {
+        const span = document.createElement('span');
+
+        span.className = 'wedding-our';
+        span.textContent = node.textContent.trim();
+
+        node.replaceWith(span);
+      }
+
+    });
+
+  }
+
+})();
+</script>
+
+<!-- WEDDING TYPOGRAPHY END -->
+
+<!-- WEDDING COUPLE NAME DESIGN START -->
+
+<style>
+
+/* 신랑 신부 이름 전체 배치 */
+.hero-names {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 22px;
+  margin: 0 auto 24px;
+  letter-spacing: 0;
+}
+
+/* 각각의 이름 영역 */
+.couple-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  gap: 9px;
+}
+
+/* 상단 신랑 신부 라벨 */
+.couple-label {
+  font-family: 'MaruBuri', serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: #c5ae8d;
+  line-height: 1.5;
+}
+
+/* 신랑 신부 이름 */
+.couple-name {
+  font-family: 'MaruBuri', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #fffaf2;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 가운데 & 기호 */
+.couple-amp {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  color: #b6a082;
+  line-height: 36px;
+}
+
+/* 결혼 날짜 */
+.hero-date {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* 작은 모바일 화면 대응 */
+@media (max-width: 360px) {
+  .hero-names {
+    gap: 15px;
+  }
+
+  .couple-name {
+    font-size: 22px;
+  }
+
+  .couple-person {
+    min-width: 70px;
+  }
+}
+
+</style>
+
+<script>
+(function () {
+
+  const names = document.getElementById('names');
+
+  if (!names) return;
+
+  names.innerHTML = `
+    <span class="couple-person">
+      <span class="couple-label">신랑</span>
+      <span class="couple-name">홍기랑</span>
+    </span>
+
+    <span class="couple-amp">&amp;</span>
+
+    <span class="couple-person">
+      <span class="couple-label">신부</span>
+      <span class="couple-name">김진희</span>
+    </span>
+  `;
+
+})();
+</script>
+
+<!-- WEDDING COUPLE NAME DESIGN END -->
 </body></html>

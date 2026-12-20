@@ -1298,4 +1298,110 @@ body {
 </script>
 
 <!-- WEDDING COUPLE NAME DESIGN END -->
+
+<!-- RSVP SECURITY START -->
+
+<script>
+(function () {
+  'use strict';
+
+  const form = document.getElementById('rsvpForm');
+  const nameInput = document.getElementById('guestName');
+  const status = document.getElementById('rsvpStatus');
+
+  if (!form || !nameInput || !status) return;
+
+  /* 이름 입력 길이 제한 */
+  nameInput.setAttribute('maxlength', '30');
+  nameInput.setAttribute('required', '');
+
+  /* 이름에 허용되는 문자 */
+  const validName = /^[\p{L}\p{M} .·'’-]{1,30}$/u;
+
+  /* 제출 간격 제한 */
+  const cooldown = 10000;
+  let lastSubmit = 0;
+
+  /* 오류 메시지 출력 */
+  function reject(event, message) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    status.textContent = message;
+    status.style.color = '#a04444';
+  }
+
+  /* 입력값 검사 */
+  nameInput.addEventListener('input', function () {
+
+    const name = nameInput.value.normalize('NFC').trim();
+
+    if (name && !validName.test(name)) {
+      nameInput.setCustomValidity(
+        '성함에 사용할 수 없는 문자가 포함되어 있습니다.'
+      );
+    } else {
+      nameInput.setCustomValidity('');
+    }
+
+  });
+
+  /* 기존 전송 기능보다 먼저 보안 검사 */
+  form.addEventListener('submit', function (event) {
+
+    const name = nameInput.value.normalize('NFC').trim();
+    const side = form.elements.side.value;
+    const attendance = form.elements.attendance.value;
+    const count = form.elements.guestCount.value;
+
+    /* 이름 검증 */
+    if (
+      !validName.test(name) ||
+      !/\p{L}/u.test(name)
+    ) {
+      reject(event, '올바른 성함을 입력해 주세요.');
+      return;
+    }
+
+    /* 하객 구분 검증 */
+    if (!['신랑측', '신부측'].includes(side)) {
+      reject(event, '하객 구분을 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 참석 여부 검증 */
+    if (!['참석', '불참'].includes(attendance)) {
+      reject(event, '참석 여부를 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 참석 인원 검증 */
+    if (
+      attendance === '참석' &&
+      !['1', '2', '3', '4', '5', '6'].includes(count)
+    ) {
+      reject(event, '참석 인원을 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 반복 제출 제한 */
+    const now = Date.now();
+
+    if (now - lastSubmit < cooldown) {
+      reject(event, '잠시 후 다시 시도해 주세요.');
+      return;
+    }
+
+    /* 검증된 이름만 전송 */
+    nameInput.value = name;
+    lastSubmit = now;
+
+    status.style.color = '';
+
+  }, true);
+
+})();
+</script>
+
+<!-- RSVP SECURITY END -->
 </body></html>

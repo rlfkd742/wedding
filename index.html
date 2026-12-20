@@ -1404,4 +1404,226 @@ body {
 </script>
 
 <!-- RSVP SECURITY END -->
+
+<!-- WEDDING COUNTDOWN DESIGN START -->
+
+<style>
+
+/* 기존 D-Day 숨기기 */
+#countdown {
+  display: none !important;
+}
+
+/* 카운트다운 전체 영역 */
+.wedding-countdown {
+  width: 100%;
+  max-width: 340px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+/* 상단 영문 제목 */
+.wc-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: #f0dfc8;
+}
+
+/* 골드 구분선 */
+.wc-line {
+  width: 35px;
+  height: 1px;
+  background: #b6a082;
+  margin: 20px auto 25px;
+}
+
+/* 숫자 전체 배치 */
+.wc-grid {
+  display: grid;
+  grid-template-columns: 1fr 12px 1fr 12px 1fr;
+  align-items: start;
+  gap: 5px;
+}
+
+/* 각 시간 영역 */
+.wc-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 카운트다운 숫자 */
+.wc-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(34px, 10vw, 48px);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #fffaf2;
+}
+
+/* DAYS HOURS MINUTES */
+.wc-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #f0dfc8;
+  margin-top: 10px;
+}
+
+/* 숫자 사이 콜론 */
+.wc-colon {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  line-height: 1.8;
+  color: #d4c1a4;
+}
+
+/* 하단 한글 문구 */
+.wc-message {
+  font-family: 'MaruBuri', serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #fffaf2;
+  margin: 30px 0 0;
+  line-height: 1.8;
+}
+
+/* 작은 모바일 화면 대응 */
+@media (max-width: 360px) {
+
+  .wc-grid {
+    gap: 3px;
+  }
+
+  .wc-number {
+    font-size: 34px;
+  }
+
+  .wc-label {
+    font-size: 8px;
+  }
+
+}
+
+</style>
+
+<script>
+(function () {
+
+  const oldCountdown =
+    document.getElementById('countdown');
+
+  if (!oldCountdown) return;
+
+  if (document.getElementById('weddingCountdown')) {
+    return;
+  }
+
+  /* 결혼식 날짜 및 시간 - 한국 시간 기준 */
+  const weddingDate = new Date(
+    '2027-03-13T17:30:00+09:00'
+  ).getTime();
+
+  /* 새로운 카운트다운 영역 생성 */
+  const countdown = document.createElement('div');
+
+  countdown.id = 'weddingCountdown';
+  countdown.className = 'wedding-countdown';
+
+  countdown.innerHTML = `
+
+    <div class="wc-title">
+      OUR SPECIAL DAY
+    </div>
+
+    <div class="wc-line"></div>
+
+    <div class="wc-grid">
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcDays">00</span>
+        <span class="wc-label">DAYS</span>
+      </div>
+
+      <span class="wc-colon">:</span>
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcHours">00</span>
+        <span class="wc-label">HOURS</span>
+      </div>
+
+      <span class="wc-colon">:</span>
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcMinutes">00</span>
+        <span class="wc-label">MINUTES</span>
+      </div>
+
+    </div>
+
+    <p class="wc-message" id="wcMessage">
+      우리의 결혼식까지 남은 시간
+    </p>
+
+  `;
+
+  oldCountdown.insertAdjacentElement(
+    'afterend',
+    countdown
+  );
+
+  /* 시간 자동 계산 */
+  function updateCountdown() {
+
+    const now = Date.now();
+    const difference = weddingDate - now;
+
+    const remaining = Math.max(0, difference);
+
+    const days = Math.floor(
+      remaining / 86400000
+    );
+
+    const hours = Math.floor(
+      (remaining % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+      (remaining % 3600000) / 60000
+    );
+
+    document.getElementById('wcDays').textContent =
+      String(days).padStart(2, '0');
+
+    document.getElementById('wcHours').textContent =
+      String(hours).padStart(2, '0');
+
+    document.getElementById('wcMinutes').textContent =
+      String(minutes).padStart(2, '0');
+
+    /* 결혼식 시간이 된 이후 */
+    if (difference <= 0) {
+
+      document.getElementById('wcMessage').textContent =
+        '저희의 새로운 시작을 축복해 주셔서 감사합니다.';
+
+    }
+
+  }
+
+  updateCountdown();
+
+  /* 1초마다 계산하되 화면에는 분까지만 표시 */
+  setInterval(updateCountdown, 1000);
+
+})();
+</script>
+
+<!-- WEDDING COUNTDOWN DESIGN END -->
 </body></html>

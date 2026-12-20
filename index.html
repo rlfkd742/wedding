@@ -1,46 +1,6 @@
 <!doctype html>
-<html lang="ko"><head><link rel="preload" as="image" href="photos/wedding-seal.webp">
-<!-- WEDDING INITIAL LOADING FIX START -->
+<html lang="ko"><head>
 
-<script>
-document.documentElement.classList.add('wedding-preload');
-</script>
-
-<style>
-html.wedding-preload {
-  background: #252321 !important;
-}
-
-html.wedding-preload body {
-  background: #252321 !important;
-}
-
-html.wedding-preload main,
-html.wedding-preload #weddingMusicButton {
-  visibility: hidden !important;
-}
-
-html.wedding-preload .hero-title .wedding-our,
-html.wedding-preload .hero-title em,
-html.wedding-preload .hero-frame,
-html.wedding-preload .hero-photo img,
-html.wedding-preload .hero-top,
-html.wedding-preload .hero-bottom {
-  animation-play-state: paused !important;
-}
-</style>
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-  document.documentElement.classList.remove(
-    'wedding-preload'
-  );
-
-});
-</script>
-
-<!-- WEDDING INITIAL LOADING FIX END -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#252321"><title>Our Wedding Invitation</title>
 <!-- WEDDING SHARE PREVIEW START -->
 
@@ -2052,7 +2012,7 @@ body.full-gallery-open {
 }
 </style>
 
-<audio id="weddingBGM" loop preload="auto">
+<audio id="weddingBGM" loop autoplay preload="metadata">
   <source src="bgm.mp3" type="audio/mpeg">
 </audio>
 
@@ -2123,518 +2083,69 @@ body.full-gallery-open {
 </script>
 
 <!-- WEDDING BACKGROUND MUSIC END -->
-
-
-
-
-<!-- WEDDING OPENING START -->
-
-<style>
-body.wedding-opening-active {
-  overflow: hidden !important;
-}
-
-#weddingOpening {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: #211e1b;
-  display: flex;
-  justify-content: center;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  opacity: 1;
-  transition: opacity 1s ease;
-}
-
-#weddingOpening.opened {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.wo-container {
-  position: relative;
-  width: 100%;
-  max-width: 500px;
-  min-height: 100%;
-  box-sizing: border-box;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(
-      ellipse at 75% 5%,
-      #66544465,
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 50% 40%,
-      #39312a,
-      #211e1b 80%
-    );
-}
-
-.wo-container::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.13;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
-}
-
-.wo-frame {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  border: 1px solid #c5a57c;
-  padding: 32px 20px;
-  box-sizing: border-box;
-}
-
-.wo-frame::before {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border: 1px solid #9c805d;
-  border-radius: 42px;
-  pointer-events: none;
-}
-
-.wo-ornament {
-  width: 100px;
-  height: 35px;
-  color: #d9bb91;
-  margin-bottom: 12px;
-}
-
-.wo-kicker {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 14px;
-  letter-spacing: 0.28em;
-  color: #e8d1b0;
-  text-align: center;
-  margin: 0 0 12px;
-}
-
-.wo-seal {
-  display: block;
-  width: 75%;
-  max-width: 260px;
-  height: auto;
-  margin: 0 auto;
-  object-fit: contain;
-
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    #000 58%,
-    transparent 76%
-  );
-
-  mask-image: radial-gradient(
-    ellipse at center,
-    #000 58%,
-    transparent 76%
-  );
-
-  filter: drop-shadow(0 12px 12px #0005);
-}
-
-.wo-message {
-  font-family: 'Allura', cursive;
-  font-size: clamp(29px, 8vw, 43px);
-  line-height: 1.25;
-  font-weight: 400;
-  color: #f2dec0;
-  margin: 5px 0 0;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.wo-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  width: 120px;
-  color: #d9b98c;
-  margin: 17px auto;
-}
-
-.wo-divider::before,
-.wo-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: #b99a71;
-}
-
-.wo-date {
-  width: 100%;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(23px, 7vw, 32px);
-  font-weight: 400;
-  font-variant-numeric: lining-nums tabular-nums;
-  letter-spacing: 0.1em;
-  text-align: center;
-  color: #f0d9b8;
-  margin: 0;
-}
-
-.wo-time {
-  width: 100%;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 11px;
-  letter-spacing: 0.17em;
-  text-align: center;
-  color: #d9c2a3;
-  margin: 12px 0 0;
-}
-
-#openWeddingButton {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-
-  width: 100%;
-  max-width: 350px;
-  min-height: 112px;
-  box-sizing: border-box;
-  padding: 18px 14px;
-  margin: 32px auto 0;
-
-  background: linear-gradient(
-    125deg,
-    #b08a5c 0%,
-    #e5cba5 22%,
-    #f4e2c7 45%,
-    #d8b58a 68%,
-    #b38c5e 100%
-  );
-
-  border: 2px solid #e7cda5;
-  border-radius: 7px;
-  color: #392719;
-  cursor: pointer;
-
-  box-shadow:
-    0 0 0 2px #725333,
-    0 0 0 3px #c4a078,
-    inset 0 2px 4px #fff9,
-    inset 0 -3px 6px #79512c80,
-    0 10px 24px #0007;
-
-  -webkit-tap-highlight-color: transparent;
-}
-
-#openWeddingButton::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid #92704c;
-  border-radius: 3px;
-  pointer-events: none;
-}
-
-#openWeddingButton:active {
-  transform: scale(0.98);
-}
-
-#openWeddingButton:focus-visible {
-  outline: 3px solid #fffaf2;
-  outline-offset: 5px;
-}
-
-.wo-envelope {
-  width: 28px;
-  height: 24px;
-  stroke: #644528;
-  fill: none;
-  stroke-width: 1.5;
-}
-
-.wo-button-ko {
-  font-family: 'MaruBuri', 'Apple SD Gothic Neo', serif;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  color: #392719;
-  text-shadow: 0 1px 0 #fff5;
-}
-
-.wo-button-en {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  color: #65492e;
-}
-
-.wo-music-note {
-  font-family: 'MaruBuri', serif;
-  font-size: 13px;
-  color: #dfc7a7;
-  line-height: 1.7;
-  margin: 22px 0 0;
-}
-
-.wo-flash {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(245, 222, 179, 0.5),
-    transparent 75%
-  );
-}
-
-#weddingOpening.opened .wo-flash {
-  animation: weddingGoldFlash 0.9s ease-out;
-}
-
-@keyframes weddingGoldFlash {
-  0% { opacity: 0; }
-  30% { opacity: 0.8; }
-  100% { opacity: 0; }
-}
-
-/* 기존 청첩장 애니메이션 대기 */
-
-body.wedding-opening-active .hero-title .wedding-our,
-body.wedding-opening-active .hero-title em,
-body.wedding-opening-active .hero-frame,
-body.wedding-opening-active .hero-photo img,
-body.wedding-opening-active .hero-top,
-body.wedding-opening-active .hero-bottom {
-  animation-play-state: paused !important;
-}
-
-/* 작은 모바일 화면 대응 */
-
-@media (max-width: 360px) {
-  .wo-frame {
-    padding: 25px 16px;
-  }
-
-  .wo-seal {
-    max-width: 210px;
-  }
-
-  .wo-kicker {
-    font-size: 12px;
-  }
-
-  .wo-message {
-    font-size: 29px;
-  }
-
-  .wo-time {
-    font-size: 10px;
-  }
-
-  #openWeddingButton {
-    margin-top: 24px;
-  }
-}
-
-@media (max-height: 700px) {
-  .wo-frame {
-    padding-top: 22px;
-    padding-bottom: 22px;
-  }
-
-  .wo-seal {
-    max-width: 190px;
-  }
-
-  .wo-divider {
-    margin: 12px auto;
-  }
-
-  #openWeddingButton {
-    margin-top: 22px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #weddingOpening {
-    transition: none;
-  }
-
-  .wo-flash {
-    display: none;
-  }
-}
-</style>
-
-<div id="weddingOpening"
-     role="dialog"
-     aria-modal="true"
-     aria-label="결혼식 초대장 열기">
-
-  <div class="wo-container">
-    <div class="wo-frame">
-
-      <svg class="wo-ornament"
-           viewBox="0 0 120 40"
-           fill="none"
-           stroke="currentColor"
-           stroke-width="1.1"
-           aria-hidden="true">
-
-        <path d="M5 28 Q30 15 60 30 Q90 15 115 28"/>
-        <path d="M60 34V5"/>
-        <path d="M60 20Q44 15 47 5Q60 10 60 20"/>
-        <path d="M60 20Q76 15 73 5Q60 10 60 20"/>
-        <path d="M60 29Q39 27 36 14Q51 16 60 29"/>
-        <path d="M60 29Q81 27 84 14Q69 16 60 29"/>
-
-      </svg>
-
-      <div class="wo-kicker">
-        THE WEDDING
-      </div>
-
-      <img class="wo-seal"
-           src="photos/wedding-seal.webp"
-           alt="샴페인 골드 KJ 실링왁스"
-           fetchpriority="high"
-           loading="eager">
-
-      <p class="wo-message">
-        Our Forever Begins.
-      </p>
-
-      <div class="wo-divider"
-           aria-hidden="true">✦</div>
-
-      <p class="wo-date">
-        2027. 03. 13
-      </p>
-
-      <p class="wo-time">
-        SATURDAY · PM 5:30
-      </p>
-
-      <button type="button"
-              id="openWeddingButton">
-
-        <svg class="wo-envelope"
-             viewBox="0 0 28 24"
-             aria-hidden="true">
-
-          <rect x="2" y="4"
-                width="24" height="16"
-                rx="1"/>
-
-          <path d="M2 4L14 14L26 4"/>
-
-        </svg>
-
-        <span class="wo-button-ko">
-          초대장 열기
-        </span>
-
-        <span class="wo-button-en">
-          OPEN INVITATION
-        </span>
-
-      </button>
-
-      <p class="wo-music-note">
-        ♫ 음악과 함께 시작됩니다.
-      </p>
-
-    </div>
-
-    <div class="wo-flash"></div>
-
-  </div>
-</div>
+<!-- WEDDING MUSIC AUTOPLAY START -->
 
 <script>
 (function () {
+  const music = document.getElementById('weddingBGM');
+  const button = document.getElementById('weddingMusicButton');
 
-  const opening =
-    document.getElementById('weddingOpening');
+  if (!music || !button) return;
 
-  const openButton =
-    document.getElementById('openWeddingButton');
+  let finished = false;
 
-  const music =
-    document.getElementById('weddingBGM');
+  function stopAutoPlay() {
+    finished = true;
 
-  const musicButton =
-    document.getElementById('weddingMusicButton');
+    document.removeEventListener('click', tryPlay);
+    document.removeEventListener('touchend', tryPlay);
+    document.removeEventListener('scroll', tryPlay);
+    document.removeEventListener('keydown', tryPlay);
+  }
 
-  const main = document.querySelector('main');
+  function tryPlay(event) {
+    if (finished) return;
 
-  if (!opening || !openButton) return;
-
-  document.body.classList.add(
-    'wedding-opening-active'
-  );
-
-  if (main) main.inert = true;
-  if (musicButton) musicButton.inert = true;
-
-  window.scrollTo(0, 0);
-
-  let hasOpened = false;
-
-  openButton.addEventListener('click', function () {
-
-    if (hasOpened) return;
-    hasOpened = true;
-
-    if (music) {
-      music.volume = 0.35;
-
-      music.play().catch(function (error) {
-        console.log('배경음악 재생 제한:', error);
-      });
+    if (event && button.contains(event.target)) {
+      stopAutoPlay();
+      return;
     }
 
-    opening.classList.add('opened');
+    music.play()
+      .then(stopAutoPlay)
+      .catch(function () {
+        // 브라우저가 허용하는 다음 사용자 동작을 기다림
+      });
+  }
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    setTimeout(function () {
-
-      opening.remove();
-
-      document.body.classList.remove(
-        'wedding-opening-active'
-      );
-
-      if (main) main.inert = false;
-      if (musicButton) musicButton.inert = false;
-
-      window.scrollTo(0, 0);
-
-      if (main) {
-        main.setAttribute('tabindex', '-1');
-        main.focus({ preventScroll: true });
-      }
-
-    }, reducedMotion ? 0 : 1000);
-
+  music.addEventListener('play', stopAutoPlay, {
+    once: true
   });
+
+  button.addEventListener('click', stopAutoPlay, {
+    capture: true,
+    once: true
+  });
+
+  document.addEventListener('click', tryPlay);
+  document.addEventListener('touchend', tryPlay, {
+    passive: true
+  });
+  document.addEventListener('scroll', tryPlay, {
+    passive: true
+  });
+  document.addEventListener('keydown', tryPlay);
+
+  tryPlay();
 
 })();
 </script>
 
-<!-- WEDDING OPENING END -->
+<!-- WEDDING MUSIC AUTOPLAY END -->
+
+
+
+
+
 
 </body></html>

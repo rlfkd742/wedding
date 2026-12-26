@@ -249,9 +249,51 @@ body.gallery-open {
   overflow: hidden;
 }
 
-</style></head><body><main>
+</style>
+<style>
+
+/* CONTACT — original wedding theme, symmetric phone and message controls */
+.intro .contact-block {
+  width:100%; max-width:340px; margin:38px auto 0;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+  color:#fff9ef; text-align:center;
+}
+.intro .contact-heading {
+  grid-column:1/-1; color:#f1dfc5; font-size:11px;
+  letter-spacing:.25em; font-weight:500; margin-bottom:4px;
+}
+.intro .contact-row {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-width:0; padding:20px 8px 13px; gap:12px;
+  background:rgba(43,35,29,.44); border:1px solid rgba(222,198,164,.48);
+  border-radius:6px;
+}
+.contact-person {display:grid; gap:7px; justify-items:center; min-width:0}
+.contact-role {font-size:12px; letter-spacing:.09em; color:#efdbc0}
+.contact-name {font-family:'MaruBuri',serif; font-weight:400; font-size:20px; color:#fff9ef; white-space:nowrap}
+.contact-actions {display:flex; justify-content:center; align-items:center; gap:8px; width:100%}
+.contact-action {
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:48px; min-width:48px; gap:5px; padding:5px 4px;
+  color:#f3dfc4; text-decoration:none; font-size:12px;
+  border:1px solid rgba(221,195,156,.28); border-radius:5px;
+  background:rgba(255,248,235,.04); touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.contact-action svg {width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+.contact-action:focus-visible {outline:2px solid #f3dfc4; outline-offset:2px}
+.contact-action:not([aria-disabled="true"]):active {background:rgba(255,248,235,.18)}
+.contact-action[aria-disabled="true"] {opacity:.52; cursor:default}
+@media(max-width:360px) {
+  .intro .contact-block {gap:8px}
+  .intro .contact-row {padding-left:5px; padding-right:5px}
+  .contact-actions {gap:5px}
+  .contact-action {min-width:44px}
+}
+</style>
+</head><body><main>
 <section class="hero"><div class="hero-top"><span>THE WEDDING INVITATION</span><span>✦</span></div><div><h1 class="hero-title serif">Our<br><em>Wedding.</em></h1><div class="hero-frame"><div class="photo hero-photo" data-photo="main.jpg"><span class="photo-label">YOUR WEDDING PHOTO<br>photos/main.jpg</span></div></div></div><div class="hero-bottom"><p class="hero-names" id="names"></p><div class="hero-date" id="heroDate"></div><div class="scroll-cue">SCROLL TO EXPLORE</div></div></section>
-<section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div></div></section>
+<section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div><div class="contact-block" aria-label="신랑 신부 연락처"><div class="contact-heading">CONTACT</div><div class="contact-row"><div class="contact-person"><span class="contact-role">신랑</span><strong class="contact-name" id="groomContactName">홍기랑</strong></div><div class="contact-actions"><a class="contact-action" id="groomCall" aria-disabled="true" aria-label="신랑 전화" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18.1 18.1 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 1.9-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg><span>전화</span></a><a class="contact-action" id="groomText" aria-disabled="true" aria-label="신랑 문자" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 1.5V13a8.5 8.5 0 0 1 8.5-8.5h1a8.5 8.5 0 0 1 8.5 7Z"/><path d="M8 12h8"/></svg><span>문자</span></a></div></div><div class="contact-row"><div class="contact-person"><span class="contact-role">신부</span><strong class="contact-name" id="brideContactName">김진희</strong></div><div class="contact-actions"><a class="contact-action" id="brideCall" aria-disabled="true" aria-label="신부 전화" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18.1 18.1 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 1.9-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg><span>전화</span></a><a class="contact-action" id="brideText" aria-disabled="true" aria-label="신부 문자" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 1.5V13a8.5 8.5 0 0 1 8.5-8.5h1a8.5 8.5 0 0 1 8.5 7Z"/><path d="M8 12h8"/></svg><span>문자</span></a></div></div></div></div></section>
 <section class="date-section"><div class="reveal"><div class="kicker">SAVE THE DATE</div><div class="date-numeral" id="bigDate"></div><div class="date-year" id="year"></div><div class="date-detail" id="dateDetails"></div><div class="calendar-wrap"><div class="calendar-month" id="calendarMonth"></div><div class="calendar" id="calendar"></div></div><div class="countdown" id="countdown"></div></div></section>
 
   <section class="gallery-section">
@@ -2188,4 +2230,29 @@ body.full-gallery-open {
 
 
 
+<script>
+(function () {
+  const c = window.WEDDING_CONFIG || {};
+  for (const role of ['groom','bride']) {
+    const name = c[role+'Name'] || (role === 'groom' ? '신랑' : '신부');
+    const raw = String(c[role+'Phone'] || '').trim();
+    const number = raw.replace(/[\s()-]/g,'');
+    const valid = /^(?:\+82[1-9]\d{7,9}|0[1-9]\d{7,9})$/.test(number);
+    document.getElementById(role+'ContactName').textContent = name;
+    for (const [id,scheme,label] of [['Call','tel','전화'],['Text','sms','문자']]) {
+      const link = document.getElementById(role+id);
+      link.setAttribute('aria-label', name+' '+label);
+      if (valid) {
+        link.href = scheme+':'+number;
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('tabindex');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled','true');
+        link.setAttribute('tabindex','-1');
+      }
+    }
+  }
+})();
+</script>
 </body></html>

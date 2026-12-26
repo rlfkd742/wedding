@@ -4,6 +4,8 @@ window.WEDDING_CONFIG = {
   time: '17:30',            // 24시간 형식
   groomName: '홍기랑',
   brideName: '김진희',
+  groomPhone: '010-8098-6778', // 신랑 연락처
+  bridePhone: '010-4378-0372', // 신부 연락처
   venue: '더 컨벤션 송파문정',
   hall: '그랜드볼룸',
   address: '서울특별시 송파구 송파대로 155',
@@ -21,3 +23,4 @@ window.WEDDING_CONFIG = {
     { label: '김진희', bank: '신한은행', number: '110-430-122095', holder: '김진희' }
   ]
 };
+
